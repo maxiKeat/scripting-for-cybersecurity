@@ -5,3 +5,4 @@ count_words("The cat and the hat")
 
 count_words("")
 # {}
+
