@@ -43,3 +43,39 @@ def load_hosts(filepath): #Q7
              continue
         hostnames.add(cleaned)
     return hostnames
+
+import re #Q9
+
+
+def is_valid_email(address):
+  cleaned = address.strip()
+  pattern = r"^[^\s@]+@[^\s@]+\.[^\s@]+$"
+  return re.search(pattern, cleaned) is not None
+
+
+print(is_valid_email("aoife.byrne@setu.ie"))  # True
+print(is_valid_email("liam.murphy@setu"))  # False
+print(is_valid_email("niamh kelly@setu.ie"))  # False
+print(is_valid_email("tom.walsh@@setu.ie"))  # False
+
+import csv          #q10
+import re
+
+
+def invalid_email_staff(path):
+  pattern = r"^[^\s@]+@[^\s@]+\.[^\s@]+$"
+  flagged = []
+
+  with open(path, encoding="utf-8", newline="") as f:
+    reader = csv.DictReader(f)
+    for row in reader:
+      email = (row.get("email") or "").strip()
+      name = (row.get("name") or "").strip()
+
+      if not re.search(pattern, email):
+        flagged.append(name)
+
+  return flagged
+
+
+print(invalid_email_staff("staff.csv"))
