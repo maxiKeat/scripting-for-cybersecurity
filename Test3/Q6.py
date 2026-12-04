@@ -1,4 +1,4 @@
-def three_sum(nums)
+def three_sum(nums):
     nums = [nums[i], nums[j], nums[k]]
     if nums[i] !=nums[j] & nums[i] !=nums[k]
         return sorted
