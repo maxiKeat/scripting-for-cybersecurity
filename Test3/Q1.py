@@ -6,3 +6,4 @@ def square(numbers):
 
 print(square([1, -2, 3, 4]))
 print(square([-2, 8, 6]))
+print(square([]))
