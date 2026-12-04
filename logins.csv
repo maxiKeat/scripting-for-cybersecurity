@@ -1,0 +1,8 @@
+time,user,ip,status
+08:01,alice,10.0.0.5,OK
+08:03,admin,203.0.113.45,FAILED
+08:04,admin,203.0.113.45,FAILED
+09:15,root,198.51.100.7,FAILED
+09:20,bob,10.0.0.8,OK
+10:42,admin,185.220.101.4,FAILED
+11:05,bob,10.0.0.8,FAILED
