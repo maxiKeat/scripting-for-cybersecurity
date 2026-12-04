@@ -44,6 +44,26 @@ def load_hosts(filepath): #Q7
         hostnames.add(cleaned)
     return hostnames
 
+    import csv #Q8
+
+
+def department_counts(path): #Q8
+    counts = {}
+    with open(path, encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            dept = row["department"].strip()
+            if not dept:
+                continue
+
+            if dept in counts:
+                counts[dept] += 1
+            else:
+                counts[dept] = 1
+    return counts
+
+print(department_counts("staff.csv"))
+
 import re #Q9
 
 
