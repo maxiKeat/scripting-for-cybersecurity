@@ -1,0 +1,4 @@
+find_emails("Contact first.last@setu.ie or admin@example.com today.")
+find_emails("no email here")
+
+failed as it could not fetch the file
