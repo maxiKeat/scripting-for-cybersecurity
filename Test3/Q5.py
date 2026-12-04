@@ -5,6 +5,6 @@ def longest_word(text):
     longest = words[0]
  
     
-longest_word("scan the network quickly") 
-longest_word("cat dog")                  
-longest_word("")      
+print(longest_word("scan the network quickly")) 
+print(longest_word("cat dog"))                  
+print(longest_word(""))      
