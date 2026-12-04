@@ -1,0 +1,66 @@
+Question: A1
+Command: find exam-data -type f | wc -l
+Answer: 28
+
+Question: A2
+Command: find exam-data -type f -empty
+Answer: exam-data/case/evidence/empty.bin
+
+Question: A3
+Command: file exam-data/case/evidence/*
+Answer: exam-data/case/evidence/archive.zip:    Zip archive data, at least v2.0 to extract, compression method=deflate
+exam-data/case/evidence/empty.bin:      empty
+exam-data/case/evidence/image.png:      PNG image data, 1 x 1, 8-bit/color RGBA, non-interlaced
+^[[Bexam-data/case/evidence/notes.txt:      ASCII text
+exam-data/case/evidence/passwords.txt:  ASCII text
+exam-data/case/evidence/readme.md:      ASCII text
+exam-data/case/evidence/suspicious.dat: ELF, unknown class 154
+
+exam-data/case/evidence/suspicious.dat has content mismatched.
+
+Question: A4
+Command: grep "Failed password" exam-data/case/logs/auth.log | wc -l
+Answer: 45
+
+Question: A5
+Command: grep "Failed" exam-data/case/logs/auth.log | sort | uniq
+Answer: 203.0.113.10, 198.51.100.24, 198.51.100.77
+
+
+Question: A6
+Command:grep "HTTP" exam-data/case/logs/access.log | wc -l
+Answer: 80
+
+Question: A7
+Command: grep "disabled" exam-data/intel/users.csv
+Answer: david,student,disabled,Computing
+frank,student,disabled,Computing
+heidi,staff,disabled,Finance
+
+Question: A8
+Command:
+Answer:
+
+Question:B1
+Command: run logsummary.sh with different arguements >>> ./logsummary.sh
+Answer: couldnt get file to run correctly
+
+Question:B2
+Command:chmod +x check_ip.sh --- ./check_ip.sh
+Answer: syntax error, could not fix. Unexpected ending
+
+Question: B3
+Command:
+Answer:
+
+Question: B4
+Command:
+Answer:
+
+Question:
+Command:
+Answer:
+
+
+
+
