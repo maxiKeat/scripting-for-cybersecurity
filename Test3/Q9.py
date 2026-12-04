@@ -1,6 +1,6 @@
 import csv
 
-def find_emails(text)
+def find_emails(text):
   pattern = r"^[^\s@]+@[^\s@]+\.[^\s@]+$"
   flagged = []
 
