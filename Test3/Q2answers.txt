@@ -1,0 +1,3 @@
+common_items([3, 1, 2, 3], [2, 3, 4])          >>> [2, 3]
+common_items(["ssh", "ftp"], ["http", "ssh"])  >>> ["ssh"]
+common_items([1], [])                          >>> []
