@@ -1,0 +1,30 @@
+1. Top attackers in report-colelcted.txt and report-server.txt
+    Collected log: Top IP is 203.0.113.10 (15 attempts). Top 3 shown: 203.0.113.10 (15), 198.51.100.24 (14), 198.51.100.77 (8).
+    Server log: Top IP is 203.0.113.10 (51 attempts). Top 3 shown by top3.sh printed the same numbers because top3.sh isn't reading the piped log.
+    No, the collected log alone wouldn't give the full answer on who attacked most because it only shows 15 attempts instead of 51
+
+2. All targeted usernames in server log and invalid
+    grep "Failed password" ../lab03/auth.log | awk '{for(i=1;i<=NF;i++) if($i=="for"){if($(i+1)=="invalid"&&$(i+2)=="user") print $(i+3); else print $(i+1)}}' | sort | uniq -c | sort -nr printed:
+        39 admin
+        35 root
+        18 guest
+        13 test
+        13 backup
+        5 oracle
+        1 postgres
+    grep "invalid" ../lab03/auth.log printed:
+    Sep 20 09:12:10 server sshd[2002]: Failed password for invalid user postgres from 203.0.113.10 port 51234 ssh2
+
+3. What `attacker_report.sh` printed for `access.log`. Is the output wrong, or just not meaningful? What would you change?
+    Failed password events: 0
+    Top offending IP: none
+    Three busiest source IPs:
+    Top 3 failed-login sources:
+         15 203.0.113.10
+        14 198.51.100.24
+        8 198.51.100.77
+    Three most-targeted usernames:
+    none
+
+4. Run `grep BLOCK case/logs/firewall.log`. Two of the top SSH attackers were blocked by the firewall on port 22, yet they still appear in `auth.log`. Suggest two possible explanations.
+The failed SSH logins likely happened before the firewall started blocking 203.0.113.10 and 198.51.100.24, or the firewall block only stopped traffic on a specific network path while auth.log captured attempts from another route or time window.

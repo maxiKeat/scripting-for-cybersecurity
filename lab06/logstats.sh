@@ -34,7 +34,14 @@ read -p "Enter a keyword to search for (or press Enter to skip): " KEYWORD
 
 if [ -n "$KEYWORD" ]; then
     MATCH_COUNT=$(grep -c "$KEYWORD" "$LOGFILE")
-    echo "Lines containing '$KEYWORD': $MATCH_COUNT"
+    GREP_EXIT=$?
+    echo "grep exit code: $GREP_EXIT"
+
+    if [ "$MATCH_COUNT" -eq 0 ]; then
+        echo "No matches found."
+    else
+        echo "Lines containing '$KEYWORD': $MATCH_COUNT"
+    fi
 fi
 
 exit 0

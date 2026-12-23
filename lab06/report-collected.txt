@@ -1,0 +1,11 @@
+Failed password events: 45
+Top offending IP: 203.0.113.10 (15 attempts)
+Three busiest source IPs:
+Top 3 failed-login sources:
+     15 203.0.113.10
+     14 198.51.100.24
+      8 198.51.100.77
+Three most-targeted usernames:
+  admin: 17
+  root: 10
+  guest: 7
