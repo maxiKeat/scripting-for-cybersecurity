@@ -1,0 +1,14 @@
+Exercise 6: Find the Answer
+
+Using man or --help, determine:
+
+    Which ls option displays human-readable file sizes?
+    ls -h 
+    Which ls option sorts by modification time?
+    ls -t
+    Which mkdir option allows creation of parent directories if required?
+    mkdir -p
+    What does cat do?
+    prints file contents to standard output
+
+Try to find the answers rather than searching the Internet.
