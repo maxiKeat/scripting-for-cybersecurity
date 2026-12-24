@@ -11,4 +11,116 @@ Using man or --help, determine:
     What does cat do?
     prints file contents to standard output
 
-Try to find the answers rather than searching the Internet.
+
+Exercise 14: Searching Command Output
+
+Use commands and grep to:
+
+    Find environment variables containing USER.
+    env | grep USER
+
+    Find filenames in /usr/bin containing python.
+    ls /usr/bin | grep python
+
+    Find filenames in /usr/bin containing ssh.
+    ls /usr/bin | grep ssh
+
+    Count filenames in /usr/bin containing python.
+    ls /usr/bin | grep python | wc -l
+
+Exercise 15: Pipeline Challenge
+
+Using a single command line for each answer, determine:
+
+    How many filenames in /usr/bin contain ssh?
+    ls -1 /usr/bin | grep ssh | wc -l
+    7
+
+    How many contain python?
+    ls -1 /usr/bin | grep python | wc -l
+    6
+
+    How many environment variables contain PATH?
+    env | grep PATH | wc -l
+    5
+
+    How many items are visible in your current lab02 directory?
+    ls -1 | wc -l
+    13
+
+Do not count anything manually.
+
+
+
+Part 29: Quick Knowledge Check
+
+Answer the following.
+Question 1
+
+What command displays your current working directory?
+
+Answer: pwd
+
+Question 2
+
+What does:
+
+..
+
+represent?
+
+Answer: parent directory
+
+Question 3
+
+What is the difference between:
+
+>
+
+and:
+
+>>
+
+Answer: > overwrites the target file. >> appends output to the end of the target file.
+
+Question 4
+
+What does:
+
+|
+
+do?
+
+Answer: pipe operator - sends standard output of the command on the left into the standard input of the command on the right
+
+Question 5
+
+What is the difference between:
+
+echo "$USER"
+
+and:
+
+echo '$USER'
+
+Answer: "$USER" would print maxiKeat while '$USER' will print $USER
+
+Question 6
+
+Explain:
+
+ls /usr/bin | grep python | wc -l
+
+Answer: Lists files in /usr/bin, filters for lines containing python with grep, and pipes those matches into wc -l to count how many matching lines there are.
+
+Question 7
+
+Why is:
+
+cd ~
+
+not necessarily a good place to create your coursework inside Codespaces?
+
+Answer:~ jumps to your user home directory outside your project repository folder, meaning files created there might not live inside your repo workspace
+
+
