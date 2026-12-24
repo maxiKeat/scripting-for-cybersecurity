@@ -1,0 +1,20 @@
+Exercise 8
+
+Determine which files contain:
+
+    admin;
+    grep -rn "admin" 
+
+    BLOCK;
+    grep -rn "BLOCK" 
+
+    8080;
+    grep -rn "8080"
+
+    Scanning;
+    grep -rn "Scanning"
+
+    password123.
+    grep -rn "password123"
+
+For each search, identify the filename as well as the matching content.
