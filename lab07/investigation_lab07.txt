@@ -1,0 +1,58 @@
+Run it at least for `alice`, `bob`, `eve`, `david`, `admin`, `root`, `backup`, `oracle` and `nobody`. Record every run, with its exit code, in `investigation.txt`, then answer:
+
+Enter username: alice
+alice: CURRENT account (role: student, status: active)
+Failed logins: 0 | Accepted logins: 6
+Risk: NONE (no failed attempts)
+WARNING: current account 'alice' has accepted logins and appears in passwords.txt
+
+Enter username: bob
+bob: CURRENT account (role: student, status: active)
+Failed logins: 0 | Accepted logins: 5
+Risk: NONE (no failed attempts)
+WARNING: current account 'bob' has accepted logins and appears in passwords.txt
+
+Enter username: eve
+eve: CURRENT account (role: staff, status: active)
+Failed logins: 0 | Accepted logins: 3
+Risk: NONE (no failed attempts)
+
+Enter username: david
+david: CURRENT account (role: student, status: disabled)
+Failed logins: 0 | Accepted logins: 0
+Risk: NONE (no failed attempts)
+
+Enter username: admin
+admin: LEGACY account
+Failed logins: 17 | Accepted logins: 0
+Risk: HIGH (17 failed attempts)
+WARNING: LEGACY account 'admin' targeted by failed logins (possible account guessing)
+
+Enter username: backup
+backup: LEGACY account
+Failed logins: 4 | Accepted logins: 0
+Risk: LOW (4 failed attempts)
+WARNING: LEGACY account 'backup' targeted by failed logins (possible account guessing)
+
+Enter username: oracle
+oracle: UNKNOWN account
+Failed logins: 3 | Accepted logins: 0
+Risk: LOW (3 failed attempts)
+WARNING: UNKNOWN account 'oracle' targeted by failed logins (possible account guessing)
+
+Enter username: nobody
+nobody: UNKNOWN account
+Failed logins: 0 | Accepted logins: 0
+Risk: NONE (no failed attempts)
+
+1. Which targeted usernames are **current** accounts? What does your answer suggest about how the attacker chose which names to try?
+The targeted current accounts are alice, bob, and eve, which suggests the attacker used a mix of common usernames and valid account names rather than guessing purely at random.
+
+2. Which targeted names are **legacy** accounts found only in the old backup? If those accounts still existed on the server, which would be most dangerous, and why?
+The legacy accounts found only in the old backup are admin and backup, and admin would be the most dangerous because it received the most failed attempts and typically carries privileged administrative access.
+
+3. Were any accepted logins seen for a disabled account, or from an external (non-`192.168.`) address? What does that tell you — and what does it *not* prove?
+No accepted logins were seen for the disabled account (david) or from external non-192.168. addresses in the pasted runs, which shows those specific events did not appear in this log check but does not prove the system wasn't compromised by another method or session.
+
+4. Which accounts have both plaintext credentials on the workstation and successful logins? From how many different internal addresses did each log in (`grep "Accepted password for alice "`)? Why is that combination worth reporting?
+Both alice and bob have plaintext credentials in passwords.txt and successful logins (check grep "Accepted password for <user> " case/logs/auth.log for their exact unique IP counts), which is worth reporting because exposed plaintext passwords combined with logins across multiple internal hosts indicate credential reuse and potential lateral movement.

@@ -1,0 +1,141 @@
+EXERCISE 1
+1. Run `classify_size.sh` against all four collected `.log` files. Record each result.
+case/logs/access.log is LARGE (80 lines)
+case/logs/auth.log is MEDIUM (60 lines)
+case/logs/firewall.log is SMALL (5 lines)
+case/nested/archive/old.log is SMALL (1 lines)
+
+2. Add a new tier, `EMPTY`, for a file with `0` lines. Where in the chain must this check go, and why? Test it with `case/evidence/empty.bin`.
+The 0-line EMPTY check must come first before SMALL because 0 is less than 10, so checking SMALL first would catch empty files too early and never reach the EMPTY branch
+
+3. Store the thresholds (`10` and `70`) in variables `SMALL_LIMIT` and `MEDIUM_LIMIT` near the top of the script. Why is this good practice?
+Putting SMALL_LIMIT and MEDIUM_LIMIT in variables near the top is good practice because it lets you update thresholds in one place instead of editing every condition in the script
+
+4. Run `classify_ext.sh` against one file from each subdirectory of `case`. Which files end up as "unrecognised"?
+Any file you test whose extension is not log, conf, txt, md, sh, or py ends up marked as unrecognised because classify_ext.sh only has branches for those extensions
+
+5. Run `nested_check.sh` against `case/logs/auth.log`, `case/evidence/empty.bin`, and a name that does not exist.
+case/logs/auth.log exists.
+  ...and has 60 lines.
+  case/evidence/empty.bin exists.
+  ...but it has no lines.
+  does/not/exist does not exist — skipping the line count entirely.
+
+6. Run `nested_check.sh` on `case/evidence/image.png`. It reports that the image has 2 "lines". A PNG is not a text file, so what is `wc -l` actually counting? (Hint: `wc -l` counts newline bytes.) Why is a line count meaning
+wc -l is just counting raw newline bytes inside the PNG's data, which makes line counts meaningless.
+
+EXERCISE 2
+1. Run `account_check.sh` with `root`, `admin`, `guest`, `alice` and nothing at all. Record each result.
+Enter a username: root
+CRITICAL: root should never accept password logins over SSH
+Enter a username: admin
+Warning: checking a generic admin account
+Enter a username: guest
+Guest account — should normally be disabled
+Enter a username: alice
+Checking standard account: alice
+Enter a username: 
+Error: no username entered
+
+2. Temporarily remove the quotes around `$USERNAME` in the first test and press Enter without typing anything. What error do you get?
+[: =: unary operator expected
+
+3. Run `yes_no.sh` with `Yes`. Then add the `${ANSWER,,}` fix and confirm `Yes`, `YES` and `yes` are all accepted.
+
+4. Which configuration file has debug mode on? Is it a live configuration or a backup? Why might an old configuration with debug enabled still matter during an investigation?
+case/backups/config.old: WARNING - debug mode is ON
+case/backups/config.old has debug mode on, and it's a backup, not a live config. It still matters because it shows how things used to be set up and could have left extra info lying around—or someone might accidentally copy that risky setting back into the live system.
+
+5. Adapt `debug_check.sh` into `tls_check.sh`, which reports whether `tls=true` is set. Run it on all four configuration files. Which ones do not mention TLS at all?
+case/configs/app.conf: debug mode is off
+case/configs/app.conf: no tls setting
+case/configs/backup.conf: no debug setting
+case/configs/backup.conf: no tls setting
+case/configs/server.conf: no debug setting
+case/configs/server.conf: tls=true is set
+case/backups/config.old: WARNING - debug mode is ON
+case/backups/config.old: no tls setting
+
+6. Change `debug_check.sh` so it also accepts `True`, `TRUE` and `yes` as "on".
+done
+
+EXERCISE 3
+
+1. Run `risk_level.sh` with the failed-attempt count for each of the five attacking IPs (`203.0.113.10`, `198.51.100.24`, `198.51.100.77`, `203.0.113.200`, `203.0.113.15`). Record each risk level.
+./risk_level.sh: line 10: [: 203.0.113.10: integer expression expected
+./risk_level.sh: line 12: [: 203.0.113.10: integer expression expected
+./risk_level.sh: line 14: [: 203.0.113.10: integer expression expected
+Risk: HIGH (203.0.113.10 failed attempts)
+
+./risk_level.sh: line 10: [: 198.51.100.24: integer expression expected
+./risk_level.sh: line 12: [: 198.51.100.24: integer expression expected
+./risk_level.sh: line 14: [: 198.51.100.24: integer expression expected
+Risk: HIGH (198.51.100.24 failed attempts)
+
+./risk_level.sh: line 10: [: 198.51.100.77: integer expression expected
+./risk_level.sh: line 12: [: 198.51.100.77: integer expression expected
+./risk_level.sh: line 14: [: 198.51.100.77: integer expression expected
+Risk: HIGH (198.51.100.77 failed attempts)
+
+./risk_level.sh: line 10: [: 203.0.113.200: integer expression expected
+./risk_level.sh: line 12: [: 203.0.113.200: integer expression expected
+./risk_level.sh: line 14: [: 203.0.113.200: integer expression expected
+Risk: HIGH (203.0.113.200 failed attempts)
+
+2. What error do you get if you run `./risk_level.sh abc`? Why?
+./risk_level.sh: line 10: [: abc: integer expression expected
+./risk_level.sh: line 12: [: abc: integer expression expected
+./risk_level.sh: line 14: [: abc: integer expression expected
+Risk: HIGH (abc failed attempts)
+Because risk_level.sh uses number comparisons that fail on non-numbers like "abc", each check errors out and counts as false, making the script fall through to its final else block and print Risk: HIGH.
+
+3. Add a `CRITICAL` tier for 30 or more failed attempts. Where must it go in the chain?
+Because Bash checks conditions top-to-bottom and stops at the first match, placing CRITICAL first ensures counts of 30 or more are caught before lower tiers match them.
+
+4. Run `text_vs_number.sh` and write one sentence explaining each of the three outputs.
+case/configs/app.conf: port 8080 is unprivileged --- The script found port=8080 in app.conf and reported it as unprivileged because 8080 is not empty and is not less than 1024.
+
+case/configs/server.conf: port 443 is privileged (below 1024) --- The script found port=443 in server.conf and flagged it as privileged because 443 is less than 1024.
+
+case/configs/backup.conf: no port configured --- The script did not find a matching port line in backup.conf, leaving the port value empty and triggering the no-port message.
+
+5. Run `port_check.sh` on `case/config-old.txt` and `case/config-new.txt`. The port changed between the two versions. Is the new port privileged? Is it a standard port for a particular protocol?
+Yes, the new port 443 is privileged and is the standard port for HTTPS, changing from port 80 in the old config.
+
+6. What happens if you run `port_check.sh` on a file where the value is `port=https`? Modify the script to print a clear message instead of an error when `PORT` is not a number. (Hint: `grep -q '^[0-9]*$'` on `echo "$PORT"`.)
+
+Exercise 4
+
+1. Write a script that uses `grep -q "sqlmap" case/logs/access.log` directly in an `if` to print `Scanning tool activity detected` or `No scanning tool activity`.
+2. Rewrite it using an explicit `$?` check and confirm it behaves identically.
+3. Put an `echo` between the `grep -q` and the `$?` check. What happens, and why?
+Putting an echo between grep -q and $? causes status to capture the exit code of echo instead of grep -q, because $? only stores the exit status of the immediately preceding command which overwrites grep's result and making the script falsely report scanning activity even when nothing matched.
+
+4. Run `account_source.sh` for every username that appears in a `Failed password` line (Lab 3, Part 10 gives you the list). Record which category each falls into.
+guest - unknown account
+oracle - unknown account
+admin - lagacy account
+test - unknown account
+root - legacy account
+backup - legacy account
+
+5. Why does `account_source.sh` need `-x` for `users.old` but a trailing comma for `users.csv`? What would go wrong with `grep -q "admin" case/backups/users.old` if the file also contained `sysadmin`?
+users.old has one username per line so -x forces an exact whole-line match, while users.csv has extra comma separated info after each name so a trailing comma isolates the exact username. Searching for admin without them would falsely match sysadmin.
+
+Exercise 5
+
+1. Reproduce at least two rows from the table using broken copies of your scripts.
+Symptom	                                                            Likely cause	                                                                                                  Fix
+Score 95 prints HIGH instead of CRITICAL              | Top-down if/elif checks >= 75 before >= 90, so 95 matches the first branch and never reaches CRITICAL |	Put the highest threshold (>= 90) first in the if/elif chain
+[: https: integer expression expected when port=https |	PORT is non-empty (https), so it skips [ -z "$PORT" ] and passes https into numeric -lt comparison    |	Validate digits first using grep -q '^[0-9]*$' before running -lt
+
+2. Fix `order_bug.sh` and confirm `10`, `5` and `-3` produce the intended messages.
+./order_bug.sh 10
+At least 10
+@maxiKeat ➜ /workspaces/scripting-for-cybersecurity/lab07 (main) $ ./order_bug.sh 5
+Non-negative
+@maxiKeat ➜ /workspaces/scripting-for-cybersecurity/lab07 (main) $ ./order_bug.sh -3
+Negative
+
+3. Produce the carriage-return problem and fix it. Why is this kind of bug hard to spot by eye?
+A carriage return (\r) is invisible in text editors and terminals, so a value like prod\r looks identical to prod even though it silently breaks comparisons and commands.
