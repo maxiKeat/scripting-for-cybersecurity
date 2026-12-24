@@ -8,3 +8,4 @@ Semester work
 - Lab 04 - Finding Files and Working with Data
 - Lab 05 - Commands and Scripts
 - Lab 06 - Command Substitution, Arguments and Exit Codes
+- Lab 07 - Decisions in Bash
